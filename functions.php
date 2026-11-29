@@ -12,7 +12,7 @@ define(
 
 define("BOOKING_FILE", STORAGE_DIR . "/bookings.txt");
 
-// Create storage directory
+
 function initializeStorage() {
 
     if (!is_dir(STORAGE_DIR)) {
@@ -27,7 +27,7 @@ function initializeStorage() {
     }
 }
 
-// Safe HTML output
+
 function e($value) {
 
     return htmlspecialchars(
@@ -46,6 +46,7 @@ function input($key) {
         ? trim($value)
         : "";
 }
+
 
 function parseAppointment(
     $date,
@@ -96,13 +97,14 @@ function isFutureDate(
     return $date > $now;
 }
 
-
+// Format appointment for users
 function formatAppointment(
     DateTimeInterface $date
 ): string {
 
     return $date->format("l, F j, Y - h:i A");
 }
+
 
 function daysUntil(
     DateTimeInterface $date
@@ -187,7 +189,7 @@ function validateBooking(
     return $errors;
 }
 
-// Save booking to text file
+
 function saveBooking($booking): bool {
 
     initializeStorage();
@@ -211,7 +213,7 @@ function saveBooking($booking): bool {
     ) === strlen($line);
 }
 
-
+// Read and sort bookings
 function getBookings(): array {
 
     if (!file_exists(BOOKING_FILE)) {
@@ -258,6 +260,7 @@ function getBookings(): array {
 
     fclose($handle);
 
+
     usort($bookings, function ($a, $b) {
 
         return strcmp(
@@ -269,7 +272,7 @@ function getBookings(): array {
     return $bookings;
 }
 
-
+// Convert stored UTC date to Kabul time
 function toKabulTime(
     string $utcDate
 ): DateTimeImmutable {
