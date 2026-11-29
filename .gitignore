@@ -1,0 +1,6 @@
+
+bookings.txt
+appointment-storage/
+data/
+*.log
+.env
